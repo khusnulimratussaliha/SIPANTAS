@@ -6,19 +6,24 @@ Dengan SIPANTAS, warga dapat mengajukan permohonan berbagai jenis surat kependud
 
 * **Repositori Resmi GitHub:** [https://github.com/axelmlbb60-design/SIPANTAS](https://github.com/axelmlbb60-design/SIPANTAS)
 * **Branch Utama:** `main`
-* **Berkas Installer Aplikasi (Android):** [Unduh APK Debug (11.3 MB)](app/build/outputs/apk/debug/app-debug.apk)
+* **Aplikasi Android:** Dibangun dari source code Android Studio / Gradle (`./gradlew assembleDebug` → `app/build/outputs/apk/debug/app-debug.apk`)
 * **Akses Portal Web Admin & Kelurahan:** `http://localhost/api_sipantas/admin/login.php` (atau `http://192.168.1.6/api_sipantas/admin/login.php`)
 
 ---
 
 ## 📌 Daftar Isi Dokumentasi
-1. [🌟 Pembaruan & Perubahan Aplikasi Minggu Ini (November 2026)](#1-pembaruan--perubahan-aplikasi-minggu-ini-november-2026)
+1. [🌟 Pembaruan & Perubahan Aplikasi Terbaru (Desember 2026)](#1-pembaruan--perubahan-aplikasi-terbaru-desember-2026)
    * [A. Perubahan Alur Registrasi Warga & Integrasi Database Kartu Keluarga (KK)](#a-perubahan-alur-registrasi-warga--integrasi-database-kartu-keluarga-kk)
    * [B. Penyempurnaan Tampilan Pemilihan Peran & Form Login Adaptif (Tanpa Pop-Up)](#b-penyempurnaan-tampilan-pemilihan-peran--form-login-adaptif-tanpa-pop-up)
    * [C. Isolasi Wilayah & Routing Notifikasi Terpadu (Hierarki Nyata RT & RW)](#c-isolasi-wilayah--routing-notifikasi-terpadu-hierarki-nyata-rt--rw)
    * [D. Tampilan Baru Portal Web Pengelolaan Data (Admin Sistem & Petugas Kelurahan)](#d-tampilan-baru-portal-web-pengelolaan-data-admin-sistem--petugas-kelurahan)
    * [E. Standarisasi Tampilan Dokumen Surat Resmi Kelurahan Laikang dengan QR Code](#e-standarisasi-tampilan-dokumen-surat-resmi-kelurahan-laikang-dengan-qr-code)
    * [F. Matriks Hasil Pengujian Fungsional Aplikasi (Quality Assurance)](#f-matriks-hasil-pengujian-fungsional-aplikasi-quality-assurance)
+   * [G. Layanan Pindah Domisili Terstruktur & Mutasi Wilayah Otomatis](#g-layanan-pindah-domisili-terstruktur--mutasi-wilayah-otomatis)
+   * [H. Halaman Verifikasi Warga Baru Khusus Ketua RT & RW](#h-halaman-verifikasi-warga-baru-khusus-ketua-rt--rw)
+   * [I. Sinkronisasi Notifikasi Latar Belakang & Pemulihan Kata Sandi via WhatsApp](#i-sinkronisasi-notifikasi-latar-belakang--pemulihan-kata-sandi-via-whatsapp)
+   * [J. Pengaturan Server Fleksibel & Akses Publik Beda Jaringan (Tunnel)](#j-pengaturan-server-fleksibel--akses-publik-beda-jaringan-tunnel)
+   * [K. Peningkatan Cetak Surat Android & Portal Web Admin](#k-peningkatan-cetak-surat-android--portal-web-admin)
 2. [📱 Galeri Tampilan Fitur Utama Aplikasi Mobile Android](#2-galeri-tampilan-fitur-utama-aplikasi-mobile-android)
    * [A. Beranda & Dashboard Pengawasan Petugas RT/RW](#a-beranda--dashboard-pengawasan-petugas-rtrw)
    * [B. Meja Verifikasi Surat Masuk Khusus Petugas RT & RW](#b-meja-verifikasi-surat-masuk-khusus-petugas-rt--rw)
@@ -33,9 +38,9 @@ Dengan SIPANTAS, warga dapat mengajukan permohonan berbagai jenis surat kependud
 
 ---
 
-## 1. 🌟 Pembaruan & Perubahan Aplikasi Minggu Ini (November 2026)
+## 1. 🌟 Pembaruan & Perubahan Aplikasi Terbaru (Desember 2026)
 
-Minggu ini tim pengembang melakukan pembaruan besar yang berfokus pada **perbaikan alur pengguna**, **ketepatan birokrasi pemerintahan lokal di Kelurahan Laikang**, **keamanan autentikasi**, dan **penyediaan portal web desktop** untuk petugas pengelola data.
+Tim pengembang melakukan pembaruan menyeluruh yang berfokus pada **perbaikan alur pengguna**, **ketepatan birokrasi pemerintahan lokal di Kelurahan Laikang**, **keamanan autentikasi & pemulihan akun**, **layanan pindah domisili terstruktur**, **notifikasi latar belakang real-time**, **dukungan akses server beda jaringan**, serta **portal web desktop** untuk petugas pengelola data.
 
 ---
 
@@ -159,6 +164,43 @@ Seluruh fitur baru telah melalui pengujian pengoperasian fungsional:
 
 ---
 
+### G. Layanan Pindah Domisili Terstruktur & Mutasi Wilayah Otomatis
+
+Warga kini dapat mengajukan permohonan **Pindah Domisili** langsung melalui aplikasi Android (`PindahDomisiliActivity` / `PindahDomisiliFragment`):
+* **Form Alamat Tujuan Terstruktur:** Mencakup jalan, RT tujuan, RW tujuan, Kelurahan, Kecamatan, Kota/Kabupaten, Provinsi, alasan pindah, dan unggah dokumen pendukung (maksimal 5 MB) yang disimpan ke `pengajuan_surat` (kolom migrasi pada `migration_revisi_terbaru.sql`).
+* **Mutasi Wilayah Otomatis (`relocation_helper.php`):** Ketika permohonan pindah disahkan oleh Petugas Kelurahan, sistem otomatis memperbarui wilayah domisili akun warga (`wilayah_kecamatan`, `wilayah_kelurahan`, RW, dan RT tujuan) sehingga pengajuan dan pengawasan selanjutnya mengikuti wilayah baru.
+
+---
+
+### H. Halaman Verifikasi Warga Baru Khusus Ketua RT & RW
+
+Ketua RT dan Ketua RW memiliki menu khusus **Verifikasi Warga** (`VerifikasiWargaActivity` / `VerifikasiWargaFragment` terhubung ke `backend_api/warga_verifikasi.php`):
+* Daftar akun berstatus `menunggu_verifikasi` otomatis difilter sesuai `rt_id` / `rw_id` wilayah kerja pejabat yang login.
+* Pejabat RT/RW dapat meninjau identitas pendaftar lalu mengaktifkan akun warga langsung dari perangkat Android.
+
+---
+
+### I. Sinkronisasi Notifikasi Latar Belakang & Pemulihan Kata Sandi via WhatsApp
+
+* **Sinkronisasi Notifikasi Latar Belakang (`NotificationSyncService`, `NotificationSyncReceiver`, `BootCompletedReceiver`):** Menjalankan foreground service dan watchdog berkala (serta restart otomatis setelah perangkat menyala) agar notifikasi pengajuan surat, verifikasi warga, dan pengesahan tetap muncul beserta suara meskipun aplikasi ditutup.
+* **Lupa & Reset Kata Sandi via Link WhatsApp (`forgot_password.php`, `reset_password.php`, `send_otp_wa.php`):** Pengguna yang lupa kata sandi cukup memasukkan NIK 16 digit. Sistem membuat token pemulihan sekali pakai (berlaku 15 menit) dan mengirim link ke WhatsApp terdaftar via Fonnte API (`FONNTE_TOKEN` pada `backend_api/config.php`) untuk membuka halaman web `reset_password.php`.
+
+---
+
+### J. Pengaturan Server Fleksibel & Akses Publik Beda Jaringan (Tunnel)
+
+* **Pengaturan Server di Aplikasi (`ServerSettingsActivity` & `backend_api/ping.php`):** Tersedia preset URL cepat untuk Wi-Fi lokal (`http://192.168.1.6/api_sipantas/`), Emulator (`http://10.0.2.2/api_sipantas/`), serta URL publik HTTPS (`trycloudflare.com` / `ngrok` / `localhost.run`) lengkap dengan tombol **Uji Koneksi**.
+* **Akses Internet Beda Jaringan (`start_public_tunnel.bat`):** Skrip batch siap pakai untuk mengekspos server XAMPP lokal (`localhost:80`) melalui `cloudflared`, `ngrok`, atau `ssh` (`localhost.run`) sehingga HP Android di jaringan seluler berbeda tetap dapat terhubung.
+
+---
+
+### K. Peningkatan Cetak Surat Android & Portal Web Admin
+
+* **Pratinjau & Cetak Surat Resmi di Android (`OfficialLetterActivity`):** Mendukung tampilan surat dinas lengkap dengan template tanda tangan digital (`backend_api/uploads/ttd_template/`) serta QR Code validasi, dan pencetakan/ekspor PDF melalui Android `PrintManager`.
+* **Portal Web Admin (`backend_api/admin/`):** Penyempurnaan halaman manajemen seluruh pengguna (`pengguna.php`), penanganan laporan pengaduan (`laporan.php`), pengelolaan antrean loket (`antrean.php`), monitoring surat (`surat.php`), dan sidebar responsif (`header.php`).
+
+---
+
 ## 2. 📱 Galeri Tampilan Fitur Utama Aplikasi Mobile Android
 
 Berikut adalah tampilan antarmuka visual aplikasi SIPANTAS pada perangkat ponsel cerdas (*smartphone*) Android:
@@ -244,16 +286,19 @@ Sistem SIPANTAS dirancang dengan pembagian kewenangan yang jelas untuk mencegah 
 
 ## 4. 📲 Petunjuk Pengujian dan Penggunaan Aplikasi di HP Android
 
-1. **Persiapan Koneksi:**
-   * Pastikan perangkat laptop (server lokal) dan ponsel Android Anda terhubung ke jaringan Wi-Fi yang sama.
-   * Alamat IP Server default: `http://192.168.1.6/api_sipantas/`.
-2. **Pemasangan Aplikasi di HP:**
-   * Salin berkas [app-debug.apk](app/build/outputs/apk/debug/app-debug.apk) ke memori HP Android Anda, lalu buka berkas untuk menginstal.
+1. **Persiapan Server Lokal & Database (XAMPP):**
+   * Salin/arahkan folder `backend_api/` ke `htdocs/api_sipantas/` di XAMPP lalu nyalakan **Apache** dan **MySQL**.
+   * Jalankan `setup_database_xampp.bat` atau import `sipantas_db.sql` (dan jalankan `migration_revisi_terbaru.sql`) ke database `sipantas_db`.
+   * *(Opsional untuk OTP & Reset Password WhatsApp)*: isi `FONNTE_TOKEN` pada `backend_api/config.php` atau variabel lingkungan server.
+2. **Persiapan Koneksi (Wi-Fi Lokal atau Internet Beda Jaringan):**
+   * **Satu Jaringan Wi-Fi:** Pastikan laptop (server) dan ponsel Android terhubung ke Wi-Fi yang sama. Alamat server default: `http://192.168.1.6/api_sipantas/`.
+   * **Beda Jaringan / Paket Data:** Jalankan `start_public_tunnel.bat` di laptop untuk mendapatkan URL publik HTTPS (`trycloudflare.com` / `ngrok` / `localhost.run`), lalu tempel dengan akhiran `/api_sipantas/`.
+3. **Build & Pemasangan Aplikasi di HP:**
+   * Buka proyek di **Android Studio** atau jalankan `./gradlew assembleDebug` untuk menghasilkan `app/build/outputs/apk/debug/app-debug.apk`, lalu instal ke HP Android.
    * Apabila muncul peringatan instalasi sumber tidak dikenal, pilih *"Tetap Instal"*.
-3. **Pengaturan Alamat Server di Aplikasi:**
-   * Buka aplikasi SIPANTAS. Jika muncul pemberitahuan sambungan server, ketuk tombol **"Ubah URL Server"**, pastikan terisi:
-     `http://192.168.1.6/api_sipantas/` lalu simpan.
-4. **Akun Uji Coba Cepat (Demo):**
+4. **Pengaturan Alamat Server di Aplikasi:**
+   * Buka aplikasi SIPANTAS, masuk ke **Pengaturan Server**, masukkan alamat server aktif (misal `http://192.168.1.6/api_sipantas/` atau URL tunnel HTTPS), ketuk **Uji Koneksi**, lalu **Simpan**.
+5. **Akun Uji Coba Cepat (Demo):**
    * **Warga Aktif:** NIK `7371471240100001` / Password: `password123` *(Axel Zhaesar Tandibua - RT 01 / RW 03)*
    * **Ketua RT 01:** Username `rt_01` atau NIK `7371010202020001` / Password: `password123` *(Dahlia - Ketua RT 01)*
    * **Ketua RW 03:** Username `rw_03` atau NIK `7371010202020002` / Password: `password123` *(Ir. Muh Tamrin - Ketua RW 03)*
